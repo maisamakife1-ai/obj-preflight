@@ -191,6 +191,17 @@ test('binary and ASCII STL round trip. Reject nonfinite coordinates and truncate
   assert.throws(()=>stl(new TextEncoder().encode(ascii.replace('endloop','vertex 0 2 1')).buffer));
   assert.throws(()=>stl(new Uint8Array(84).buffer));
 });
+test('binary STL checks the facet limit before reading the first vertex',()=>{
+  function invalidVertex(count){
+    const buffer=new ArrayBuffer(84+50*count);
+    const view=new DataView(buffer);
+    view.setUint32(80,count,true);
+    view.setFloat32(96,NaN,true); // First x coordinate, after the facet normal.
+    return buffer;
+  }
+  assert.throws(()=>stl(invalidVertex(100000)),{message:'Invalid STL vertex.'});
+  assert.throws(()=>stl(invalidVertex(100001)),{message:'STL limit is 100,000 facets.'});
+});
 test('only dedicated base color images enter compression, larger results are ignored',async()=>{
   const g=textured();
   let calls=0;
