@@ -142,6 +142,8 @@ def check(path, error, budget, report_unused=False):
 
 
 def main():
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(errors='backslashreplace')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('files', nargs='+', type=Path,
                         help='OBJ files or directories to scan recursively (skip nested links)')
