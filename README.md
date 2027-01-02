@@ -90,7 +90,7 @@ These are editable project examples, not engine limits. Buffer estimates use 32 
 
 **Keep your original assets.** OBJ exports include positions and triangle indices only. They omit materials, UVs, supplied normals, vertex colors and groups. Reversed duplicate faces are also skipped. The repair tool removes invalid geometry without guessing how to fill holes. Vertex clustering can distort shapes, open seams or leave small parts unchanged. Check each result before replacing anything.
 
-The browser accepts up to 24 assets, 12 MiB each. One OBJ may contain up to 250,000 positions and 250,000 requested triangles, with 256 corners per polygon. The session holds up to 400,000 triangles and 500,000 positions. Triangulate exceptionally complex polygons first. Browser reduction is capped at 100,000 triangles. Static images are limited to 32 megapixels per image and 64 megapixels per session. Reports include filenames.
+A browser session holds up to 24 assets, each at most 12 MiB. Each selection is limited to 64 files and 64 MiB total, including companion files. Six independent 11 MiB OBJ files total 66 MiB, so select three at a time (33 MiB per selection). Keep each glTF file together with its required companions. One OBJ may contain up to 250,000 positions and 250,000 requested triangles, with 256 corners per polygon. The session holds up to 400,000 triangles and 500,000 positions. Triangulate exceptionally complex polygons first. Browser reduction is capped at 100,000 triangles. Static images are limited to 32 megapixels per image and 64 megapixels per session. Reports include filenames.
 
 ## Blender add-on
 
